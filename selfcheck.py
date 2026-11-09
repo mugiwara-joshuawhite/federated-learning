@@ -4,7 +4,7 @@
 
 Each check prints PASS, FAIL (with what it expected), or SKIP when the
 function still raises NotImplementedError. Passing every check means your
-functions do what the README asks. It does not grade FINDINGS.md.
+functions do what the README asks. It does not grade your report.
 """
 
 import math

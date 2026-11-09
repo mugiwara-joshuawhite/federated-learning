@@ -4,7 +4,7 @@ Federated learning keeps the records on the phone, but the phone still sends
 something: its update. This part asks how much of a record that update gives
 away. Start from the formula in model.gradient's docstring and work out, on
 paper, what the server could compute from an update made from ONE record.
-Write that derivation in FINDINGS.md before you write reconstruct().
+Write that derivation in your report before you write reconstruct().
 """
 
 import model  # noqa: F401  (observe_update calls model.gradient)
@@ -25,7 +25,7 @@ def reconstruct(dw, db, eps=1e-12):
     Return the recovered features as a list, one number per feature. When the
     update carries nothing to recover (db within eps of zero), return None.
     """
-    # YOUR TASK: use your derivation from FINDINGS.md.
+    # YOUR TASK: use the derivation from your report.
     raise NotImplementedError("reconstruct")
 
 

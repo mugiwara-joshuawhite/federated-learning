@@ -1,4 +1,4 @@
-"""Run all three parts and print the tables for FINDINGS.md. Given; you do not change this file.
+"""Run all three parts and print the tables for your report. Given; you do not change this file.
 
     python3 experiments.py            # everything that is written so far
     python3 experiments.py A          # one part
