@@ -1,4 +1,4 @@
-# Is federated learning private? A group lab
+# Is federated learning private?
 
 The instructions and seven questions are on the Canvas page. This README explains the given model, the files and the commands. No machine-learning background is expected. The records are made-up wellness data, and the model is already provided.
 
@@ -49,7 +49,24 @@ To see the units behind the scaled numbers, the given functions can print one sy
 
 ## A worked round of federated averaging
 
-Suppose the server starts with one weight, `w = 0`. Phone 1 trains on 10 records and sends `w = 2`; phone 2 trains on 30 records and sends `w = 6`. Weighting the two models by their record counts gives the next server weight: `(10*2 + 30*6) / 40 = 5`. The records stayed on the phones; the model values moved. Canvas asks your group to work through this round before coding.
+To keep the arithmetic small, imagine a model with a single dial, `w`, instead of four weights and a bias. One round has four steps.
+
+1. **The server sends its model.** It starts with `w = 0` and sends that same value to every phone.
+2. **Each phone trains on its own records.** Phone 1 has 10 records and phone 2 has 30. Each one nudges its copy of `w` toward what its own records show, using `model.local_train`. Their records differ, so they end in different places: phone 1 finishes at `w = 2` and phone 2 at `w = 6`.
+3. **Each phone sends back only its number,** never its records: phone 1 sends 2, phone 2 sends 6, along with how many records it trained on.
+4. **The server averages the two numbers, weighting each by its phone's record count.**
+
+```
+new w = (10 * 2 + 30 * 6) / (10 + 30)
+      = (20 + 180) / 40
+      = 5
+```
+
+Why weight by records? Phone 2's 6 is backed by three times as much evidence as phone 1's 2. A plain average, `(2 + 6) / 2 = 4`, would let 10 records count as much as 30. Weighting gives the answer you would get if each of the 40 records had a vote: 10 votes for 2 and 30 votes for 6. So the result, 5, sits three quarters of the way from 2 to 6, the same three-to-one split as the records.
+
+The real model does exactly this for each of its five numbers separately: `w[0]`, `w[1]`, `w[2]`, `w[3]` and `b`. That is `weighted_average` in Part A. Then the next round starts from the new model.
+
+The records stayed on the phones; only the model's numbers moved. Work through this round by hand before you write any code.
 
 ## Updates and defenses
 
