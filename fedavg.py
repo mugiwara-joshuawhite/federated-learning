@@ -20,7 +20,12 @@ def weighted_average(updates):
     number of records the phone trained it on. A phone with 80 records counts
     twice as much as a phone with 40. Return (w, b).
     """
-    # YOUR TASK: combine the models. selfcheck.py has a worked example.
+    # YOUR TASK, in four steps (the README's worked round is these steps by hand):
+    #   1. Add up n over all the updates: the total number of records.
+    #   2. For each weight position j: multiply every model's w[j] by its n,
+    #      add those products up, and divide by the total.
+    #   3. Do the same for b.
+    #   4. Return (w, b).
     raise NotImplementedError("weighted_average")
 
 
@@ -31,7 +36,10 @@ def sample_clients(n_clients, fraction, rng):
     numbers from 0 to n_clients - 1, and never fewer than one. Use `rng`
     (a random.Random) so a run can be repeated exactly.
     """
-    # YOUR TASK
+    # YOUR TASK, in three steps:
+    #   1. k is fraction * n_clients, rounded, and at least 1.
+    #   2. Ask rng for k different numbers from range(n_clients) (rng.sample).
+    #   3. Return them sorted.
     raise NotImplementedError("sample_clients")
 
 
@@ -48,7 +56,17 @@ def run_fedavg(clients, rounds=20, local_epochs=5, lr=0.5, fraction=1.0, seed=0,
     accuracy (model.accuracy) after each round; otherwise it is an empty list.
     """
     rng = random.Random(seed)  # noqa: F841  (yours to use: sample_clients, local_train)
-    # YOUR TASK
+    # YOUR TASK, in four steps:
+    #   1. Start the server's model: w, b = model.zeros(number of features in one record).
+    #   2. Start an empty history list.
+    #   3. Repeat `rounds` times:
+    #      a. Pick this round's phones with sample_clients(len(clients), fraction, rng).
+    #      b. For each picked phone i, train from the current model on that phone's
+    #         records: model.local_train(w, b, clients[i], lr, local_epochs, 8, rng).
+    #         Keep (the new w, the new b, len(clients[i])).
+    #      c. Replace w, b with the weighted_average of what you kept.
+    #      d. If test is given, append model.accuracy(w, b, test) to history.
+    #   4. Return (w, b, history).
     raise NotImplementedError("run_fedavg")
 
 
@@ -58,5 +76,9 @@ def train_centralized(clients, epochs=20, lr=0.5, seed=0):
     Pool every phone's records into one list and train one model on it with
     model.local_train (batch size 8). Return (w, b).
     """
-    # YOUR TASK
+    # YOUR TASK, in three steps:
+    #   1. Put every phone's records into one list.
+    #   2. Start from model.zeros(number of features in one record).
+    #   3. Return model.local_train on that list with lr, epochs, batch size 8
+    #      and random.Random(seed).
     raise NotImplementedError("train_centralized")

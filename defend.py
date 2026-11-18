@@ -30,7 +30,12 @@ def clip(dw, db, max_norm):
     number by the same factor, until its length is exactly max_norm. An update
     already within the limit comes back unchanged. Return (dw, db).
     """
-    # YOUR TASK
+    # YOUR TASK, in five steps:
+    #   1. v = flatten(dw, db).
+    #   2. The length is the square root of the sum of every number in v squared.
+    #   3. If the length is at most max_norm, or is 0, return (list(dw), db) unchanged.
+    #   4. Otherwise multiply every number in v by max_norm / length.
+    #   5. Return unflatten of the scaled list.
     raise NotImplementedError("clip")
 
 
@@ -39,7 +44,10 @@ def add_noise(dw, db, sigma, rng):
 
     Use rng.gauss(0.0, sigma) once per number. Return (dw, db).
     """
-    # YOUR TASK
+    # YOUR TASK, in three steps (keep this order, so runs repeat exactly):
+    #   1. For each number in dw, add rng.gauss(0.0, sigma).
+    #   2. Add one more rng.gauss(0.0, sigma) to db.
+    #   3. Return (the new dw, the new db).
     raise NotImplementedError("add_noise")
 
 
@@ -52,7 +60,12 @@ def mask_updates(vectors, seed):
     per number. Phone i adds the mask to its update and phone j subtracts it.
     Return the masked vectors, one per phone, in the same order.
     """
-    # YOUR TASK
+    # YOUR TASK, in four steps:
+    #   1. Copy every vector, so the originals are not changed.
+    #   2. For every pair of phones i < j, make rng = random.Random(f"{seed}-{i}-{j}")
+    #      and draw the mask: one rng.gauss(0.0, 10.0) per number.
+    #   3. Add the mask to phone i's copy and subtract it from phone j's copy.
+    #   4. Return the copies, one per phone, in the same order.
     raise NotImplementedError("mask_updates")
 
 
