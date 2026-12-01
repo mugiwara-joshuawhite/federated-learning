@@ -26,7 +26,33 @@ def weighted_average(updates):
     #      add those products up, and divide by the total.
     #   3. Do the same for b.
     #   4. Return (w, b).
-    raise NotImplementedError("weighted_average")
+    # Step 1: total number of records
+    total_records = sum(n for _w, _b, n in updates)
+
+    # Step 2: determine how many weights exist
+    num_weights = len(updates[0][0])
+
+    averaged_w = []
+
+    # Step 3: compute each weighted average weight
+    for j in range(num_weights):
+        weighted_sum = 0.0
+
+        for w, b, n in updates:
+            # add this client's contribution
+            weighted_sum += "__________"
+
+        averaged_w.append(weighted_sum / total_records)
+
+    # Step 4: compute weighted average bias
+    weighted_bias = 0.0
+
+    for w, b, n in updates:
+        weighted_bias += "__________"
+
+    averaged_b = weighted_bias / total_records
+
+    return averaged_w, averaged_b
 
 
 def sample_clients(n_clients, fraction, rng):
@@ -67,7 +93,55 @@ def run_fedavg(clients, rounds=20, local_epochs=5, lr=0.5, fraction=1.0, seed=0,
     #      c. Replace w, b with the weighted_average of what you kept.
     #      d. If test is given, append model.accuracy(w, b, test) to history.
     #   4. Return (w, b, history).
-    raise NotImplementedError("run_fedavg")
+    
+    # initialize model
+    w, b = model.zeros(4)
+
+    history = []
+
+    for _ in range(rounds):
+
+        selected_clients = sample_clients(
+            len(clients),
+            fraction,
+            rng
+        )
+
+        updates = []
+
+        for i in selected_clients:
+
+            local_w, local_b = model.local_train(
+                w,
+                b,
+                clients[i],
+                lr,
+                local_epochs,
+                8,
+                rng
+            )
+
+            updates.append(
+                (
+                    "__________",
+                    "__________",
+                    "__________",
+                )
+            )
+
+        w, b = weighted_average(updates)
+
+        if test is not None:
+            history.append(
+                model.accuracy(
+                    "__________",
+                    "__________",
+                    "__________"
+                )
+            )
+
+    return w, b, history
+
 
 
 def train_centralized(clients, epochs=20, lr=0.5, seed=0):
