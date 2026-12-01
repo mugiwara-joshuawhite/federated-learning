@@ -1,0 +1,28 @@
+def weighted_average(updates):
+    # Step 1: total number of records
+    total_records = sum(n for _w, _b, n in updates)
+
+    # Step 2: determine how many weights exist
+    num_weights = len(updates[0][0])
+
+    averaged_w = []
+
+    # Step 3: compute each weighted average weight
+    for j in range(num_weights):
+        weighted_sum = 0.0
+
+        for w, b, n in updates:
+            # add this client's contribution
+            weighted_sum += __________
+
+        averaged_w.append(weighted_sum / total_records)
+
+    # Step 4: compute weighted average bias
+    weighted_bias = 0.0
+
+    for w, b, n in updates:
+        weighted_bias += __________
+
+    averaged_b = weighted_bias / total_records
+
+    return averaged_w, averaged_b
