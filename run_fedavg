@@ -1,0 +1,58 @@
+def run_fedavg(
+    clients,
+    rounds=20,
+    local_epochs=5,
+    lr=0.5,
+    fraction=1.0,
+    seed=0,
+    test=None,
+):
+    rng = random.Random(seed)
+
+    # initialize model
+    w, b = model.zeros(4)
+
+    history = []
+
+    for _ in range(rounds):
+
+        selected_clients = sample_clients(
+            len(clients),
+            fraction,
+            rng
+        )
+
+        updates = []
+
+        for i in selected_clients:
+
+            local_w, local_b = model.local_train(
+                w,
+                b,
+                clients[i],
+                lr,
+                local_epochs,
+                8,
+                rng
+            )
+
+            updates.append(
+                (
+                    __________,
+                    __________,
+                    __________,
+                )
+            )
+
+        w, b = weighted_average(updates)
+
+        if test is not None:
+            history.append(
+                model.accuracy(
+                    __________,
+                    __________,
+                    __________
+                )
+            )
+
+    return w, b, history
