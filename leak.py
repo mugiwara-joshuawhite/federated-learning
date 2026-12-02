@@ -17,7 +17,7 @@ def observe_update(w, b, batch):
     """
     # YOUR TASK, in one step: the update a phone sends is the gradient of the
     # current model on its batch, which model.gradient computes. Return (dw, db).
-    raise NotImplementedError("observe_update")
+    return model.gradient(w, b, batch)  # model.gradient computes the update the phone sends to the server, return the update
 
 
 def reconstruct(dw, db, eps=1e-12):
@@ -32,7 +32,14 @@ def reconstruct(dw, db, eps=1e-12):
     #   2. Otherwise, for each feature j, use the relationship between dw[j]
     #      and db that you worked out on paper for a one-record update.
     #   3. Return the list of recovered features.
-    raise NotImplementedError("reconstruct")
+    # If db if within eps of zero, return None.
+    if abs(db) < eps:
+        return None
+    # for each feature j
+    for j in range(len(dw)):
+        # divide dw[j] by db to recover the feature value
+        dw[j] /= db
+    return dw
 
 
 def reconstruction_error(x_true, x_hat):
@@ -40,7 +47,8 @@ def reconstruction_error(x_true, x_hat):
     # YOUR TASK, in two steps:
     #   1. For each feature, take the absolute difference between x_true and x_hat.
     #   2. Return the average of those differences.
-    raise NotImplementedError("reconstruction_error")
+    # Return average of sum of absolute differences between x_true and x_hat
+    return sum(abs(a - b) for a, b in zip(x_true, x_hat)) / len(x_true)
 
 
 def best_match_error(batch, x_hat):
@@ -53,4 +61,8 @@ def best_match_error(batch, x_hat):
     #   1. If x_hat is None, return float("inf").
     #   2. For each record (x, y) in the batch, compute reconstruction_error(x, x_hat).
     #   3. Return the smallest of those.
-    raise NotImplementedError("best_match_error")
+    # If x_hat is None, return float("inf").
+    if x_hat is None:
+        return float("inf")
+    # Return the smallest reconstruction_error between x_hat and any record's features
+    return min(reconstruction_error(x, x_hat) for x, y in batch)

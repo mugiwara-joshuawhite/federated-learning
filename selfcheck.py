@@ -37,13 +37,11 @@ def close(a, b, tol=1e-9):
 
 
 # Part A
-
 def a_weighted_average():
     w, b = fedavg.weighted_average([([1.0, 0.0], 2.0, 10), ([4.0, 3.0], 5.0, 20)])
     assert all(close(g, e) for g, e in zip(w, [3.0, 2.0])) and close(b, 4.0), (
         f"models (w=[1,0], b=2, 10 records) and (w=[4,3], b=5, 20 records) "
         f"should average to w=[3, 2], b=4, got w={w}, b={b}")
-
 
 def a_single_update():
     w, b = fedavg.weighted_average([([0.5, -1.0], 0.25, 7)])

@@ -26,6 +26,10 @@ def weighted_average(updates):
     #      add those products up, and divide by the total.
     #   3. Do the same for b.
     #   4. Return (w, b).
+    
+    raise NotImplementedError("weighted_average")
+    
+    
     # Step 1: total number of records
     total_records = sum(n for _w, _b, n in updates)
 
@@ -81,6 +85,9 @@ def run_fedavg(clients, rounds=20, local_epochs=5, lr=0.5, fraction=1.0, seed=0,
     Return (w, b, history). When `test` is given, history holds the test
     accuracy (model.accuracy) after each round; otherwise it is an empty list.
     """
+    
+    raise NotImplementedError("run_fedavg")
+
     rng = random.Random(seed)  # noqa: F841  (yours to use: sample_clients, local_train)
     # YOUR TASK, in four steps:
     #   1. Start the server's model: w, b = model.zeros(number of features in one record).
