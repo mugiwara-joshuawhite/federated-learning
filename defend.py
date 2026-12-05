@@ -36,7 +36,12 @@ def clip(dw, db, max_norm):
     #   3. If the length is at most max_norm, or is 0, return (list(dw), db) unchanged.
     #   4. Otherwise multiply every number in v by max_norm / length.
     #   5. Return unflatten of the scaled list.
-    raise NotImplementedError("clip")
+    v = flatten(dw, db)
+    length = math.sqrt(sum(number ** 2 for number in v))
+    if length <= max_norm or length == 0:
+        return list(dw), db
+    scale = max_norm / length
+    return unflatten([number * scale for number in v])
 
 
 def add_noise(dw, db, sigma, rng):
