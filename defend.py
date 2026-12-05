@@ -10,7 +10,7 @@ Python reference: https://docs.python.org/3/library/random.html#random.Random.ga
 
 import math  # noqa: F401  (clip needs math.sqrt)
 import random  # noqa: F401  (mask_updates needs random.Random)
-
+import copy # Used for deep copy (mask_updates)
 
 def flatten(dw, db):
     """An update as one list of numbers: the weights, then the bias."""
@@ -73,8 +73,27 @@ def mask_updates(vectors, seed):
     #      and draw the mask: one rng.gauss(0.0, 10.0) per number.
     #   3. Add the mask to phone i's copy and subtract it from phone j's copy.
     #   4. Return the copies, one per phone, in the same order.
-    raise NotImplementedError("mask_updates")
 
+    #Create a deep copy
+    vectorsCopy = copy.deepcopy(vectors)
+
+    #Loop through the vectors
+    for i in range(0, 3):
+        for j in range(0, 3):
+            if vectors[i] < vectors[j]:
+                #Draw the mask
+                rng = random.Random(f"{seed}-{vectors[i]}-{vectors[j]}")
+
+                #Gauss 3 times for 3 numbers in each vector
+                for _ in vectors[i]:
+                    mask = rng.gauss(0.0, 10.0)
+
+                #Update the copy with the mask
+                for index in range(0, len(vectorsCopy[i])):
+                    vectorsCopy[i][index] += mask
+                    vectorsCopy[j][index] -= mask                   
+
+    return vectorsCopy
 
 def secure_sum(masked):
     """What the server computes: the number-by-number sum of what it received."""

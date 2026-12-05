@@ -70,8 +70,17 @@ def sample_clients(n_clients, fraction, rng):
     #   1. k is fraction * n_clients, rounded, and at least 1.
     #   2. Ask rng for k different numbers from range(n_clients) (rng.sample).
     #   3. Return them sorted.
-    raise NotImplementedError("sample_clients")
 
+    k = round(fraction * n_clients)
+
+    #Ensure that k is at least one
+    if k < 1:
+        k = 1
+
+    #Get k different numbers from n_clients and sort them
+    phoneNumbers = rng.sample(range(n_clients), k)
+    sortedNumbers = sorted(phoneNumbers)
+    return sortedNumbers
 
 def run_fedavg(clients, rounds=20, local_epochs=5, lr=0.5, fraction=1.0, seed=0, test=None):
     """Train one model across the phones without collecting their records.
@@ -162,4 +171,22 @@ def train_centralized(clients, epochs=20, lr=0.5, seed=0):
     #   2. Start from model.zeros(number of features in one record).
     #   3. Return model.local_train on that list with lr, epochs, batch size 8
     #      and random.Random(seed).
-    raise NotImplementedError("train_centralized")
+
+    #Place every phone record into a single list
+    phonePool = []
+    for phone in clients:
+        for record in phone:
+            phonePool.append(record)
+
+    #Get the number of features in a single record
+    oneRecordFeatures = 0
+    for record in phonePool:
+        oneRecordFeatures = len(record[0])
+
+    #Train the main model with the zeroList
+    zeroList = model.zeros(oneRecordFeatures)
+    w, b = model.local_train(zeroList[0], zeroList[1], phonePool, lr, epochs, 8, random.Random(seed))
+
+    return w, b
+
+    #raise NotImplementedError("train_centralized")
