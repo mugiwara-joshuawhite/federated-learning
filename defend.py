@@ -53,7 +53,9 @@ def add_noise(dw, db, sigma, rng):
     #   1. For each number in dw, add rng.gauss(0.0, sigma).
     #   2. Add one more rng.gauss(0.0, sigma) to db.
     #   3. Return (the new dw, the new db).
-    raise NotImplementedError("add_noise")
+    noisy_dw = [number + rng.gauss(0.0, sigma) for number in dw]
+    noisy_db = db + rng.gauss(0.0, sigma)
+    return noisy_dw, noisy_db
 
 
 def mask_updates(vectors, seed):
