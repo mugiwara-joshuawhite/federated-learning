@@ -27,7 +27,7 @@ def weighted_average(updates):
     #   3. Do the same for b.
     #   4. Return (w, b).
     
-    raise NotImplementedError("weighted_average")
+
     
     
     # Step 1: total number of records
@@ -44,7 +44,7 @@ def weighted_average(updates):
 
         for w, b, n in updates:
             # add this client's contribution
-            weighted_sum += "__________"
+            weighted_sum += w[j] * n
 
         averaged_w.append(weighted_sum / total_records)
 
@@ -52,7 +52,7 @@ def weighted_average(updates):
     weighted_bias = 0.0
 
     for w, b, n in updates:
-        weighted_bias += "__________"
+        weighted_bias += b * n
 
     averaged_b = weighted_bias / total_records
 
@@ -95,7 +95,7 @@ def run_fedavg(clients, rounds=20, local_epochs=5, lr=0.5, fraction=1.0, seed=0,
     accuracy (model.accuracy) after each round; otherwise it is an empty list.
     """
     
-    raise NotImplementedError("run_fedavg")
+
 
     rng = random.Random(seed)  # noqa: F841  (yours to use: sample_clients, local_train)
     # YOUR TASK, in four steps:
@@ -111,7 +111,7 @@ def run_fedavg(clients, rounds=20, local_epochs=5, lr=0.5, fraction=1.0, seed=0,
     #   4. Return (w, b, history).
     
     # initialize model
-    w, b = model.zeros(4)
+    w, b = model.zeros(len(clients[0][0][0]))
 
     history = []
 
@@ -139,9 +139,9 @@ def run_fedavg(clients, rounds=20, local_epochs=5, lr=0.5, fraction=1.0, seed=0,
 
             updates.append(
                 (
-                    "__________",
-                    "__________",
-                    "__________",
+                    local_w,
+                    local_b,
+                    len(clients[i]),
                 )
             )
 
@@ -150,9 +150,9 @@ def run_fedavg(clients, rounds=20, local_epochs=5, lr=0.5, fraction=1.0, seed=0,
         if test is not None:
             history.append(
                 model.accuracy(
-                    "__________",
-                    "__________",
-                    "__________"
+                    w,
+                    b,
+                    test
                 )
             )
 
